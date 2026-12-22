@@ -25,6 +25,14 @@ pipeline {
                 '''
             }
         }
+        stage('terraform apply'){
+            steps{
+                sh '''
+                terraform validate
+                terraform apply -auto-approve
+                '''
+            }
+        }
         stage('Always run'){
             steps{
                 echo "Target is ${params.TARGET}, level is ${params.LEVEL}"
