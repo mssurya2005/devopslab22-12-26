@@ -1,0 +1,5 @@
+ec2_instance_type="t3.medium"
+ec2_ami_id= "ami-026d6911dc0e98cfa"
+key_name="surya-key-1"
+my_ip="103.76.235.3"
+public_key="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB9GTBL4+J3IYFflqM9NOgIeCRcU+Ex2ldL3UQf6prHB US+masurya@UI-5CG633276V"
