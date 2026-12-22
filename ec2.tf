@@ -5,7 +5,7 @@ resource "aws_instance" "surya1_instance" {
   vpc_security_group_ids = [aws_security_group.rdp.id]
   iam_instance_profile   = aws_iam_instance_profile.profile.name
   tags = {
-    Name = "Surya-ec2-instance123"
+    Name = "Surya-ec2-instance133"
   }
   
 }
@@ -17,7 +17,7 @@ resource "tls_private_key" "pk" {
 }
  
 resource "aws_key_pair" "kp" {
-  key_name   = "surya-key-1"
+  key_name   = "surya-key-2"
   public_key = tls_private_key.pk.public_key_openssh
 }
  
