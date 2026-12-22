@@ -1,5 +1,5 @@
 resource "aws_security_group" "rdp" {
-  name = "Surya-RDP1"
+  name = "Surya-RDP2"
   ingress {
     from_port   = 3389
     to_port     = 3389
