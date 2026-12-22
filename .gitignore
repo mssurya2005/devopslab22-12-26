@@ -1,5 +1,6 @@
 .terraform/
-.terraform.lock.hcl
 *.tfstate
 *.tfstate.backup
-.surya-key-2.pem
+*.tfstate.*
+*.tfplan
+*.pem
