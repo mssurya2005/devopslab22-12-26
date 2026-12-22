@@ -9,7 +9,6 @@ pipeline {
     environment {
         APP_NAME = 'sre-lab'
         greetings = 'Building.. ${env.JOB_NAME}'
-        AWS_DEFAULT_REGION = 'us-west-2'
         AWS_ACCESS_KEY_ID = credentials('user10-access-key')
         AWS_SECRET_ACCESS_KEY = credentials('user10-key')
     }
