@@ -1,11 +1,11 @@
 pipeline {
-    agent 
-    {
-        label 'agent-shared-5'
-    }
-    tools{
-        jdk 'jdk27'
-    }
+    agent any
+    // {
+    //     label 'agent-shared-5'
+    // }
+    // tools{
+    //     jdk 'jdk27'
+    // }
     environment {
         APP_NAME = 'sre-lab'
         greetings = 'Building.. ${env.JOB_NAME}'
