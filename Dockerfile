@@ -1,10 +1,4 @@
-FROM python:3.10-slim
-
-WORKDIR /app
-
+FROM python:3.12-slim AS build
+WORKDIR /build
 COPY requirements.txt .
-RUN pip install -r requirements.txt
-
-COPY . .
-
-CMD ["python", "app.py"]
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
