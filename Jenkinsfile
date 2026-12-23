@@ -2,6 +2,41 @@ pipeline {
     agent {
         label 'agent-shared-1'
     }
+    environment{
+        DOCKER_IMAGE = "${params.DOCKER_IMAGE}"
+        IMAGE_TAG = "${params.IMAGE_TAG}"
+    }
+
+    stages {
+        stage('Docker Build') {
+            steps {
+                sh '''
+                    docker build \
+                      --tag "${DOCKER_IMAGE}:${IMAGE_TAG}" \
+                      --tag "${DOCKER_IMAGE}:build-${BUILD_NUMBER}" \
+                      .
+                '''
+            }
+        }
+ 
+        stage('Docker Push') {
+            when {
+                expression { return params.PUSH_IMAGE }
+            }
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'user1-docker-hub-token',
+                    usernameVariable: 'DOCKER_USERNAME',
+                    passwordVariable: 'DOCKER_PASSWORD'
+                )]) {
+                    sh '''
+                        echo "$DOCKER_PASSWORD" | docker login docker.io -u "$DOCKER_USERNAME" --password-stdin
+                        docker push "${DOCKER_IMAGE}:${IMAGE_TAG}"
+                        docker push "${DOCKER_IMAGE}:build-${BUILD_NUMBER}"
+                    '''
+                }
+            }
+        }
 
     stages {
 
