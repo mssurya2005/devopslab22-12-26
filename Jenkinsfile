@@ -19,19 +19,11 @@ pipeline {
             }
         }
  
-        stage('Docker Push') {
-
-            steps {
-                withCredentials([usernamePassword(
-                    credentialsId: 'user1-docker-hub-token',
-                    usernameVariable: 'DOCKER_USERNAME',
-                    passwordVariable: 'DOCKER_PASSWORD'
-                )]) {
-                    sh '''
-                        echo "$DOCKER_PASSWORD" | docker login docker.io -u "$DOCKER_USERNAME" --password-stdin
-                        docker push "${DOCKER_IMAGE}:${IMAGE_TAG}"
-                        docker push "${DOCKER_IMAGE}:build-${BUILD_NUMBER}"
-                    '''
+stage('Docker Push'){
+            steps{
+                withCredentials([usernamePassword(credentialsId: 'user10-docker' , usernameVariable: 'DOCKER_USER' , passwordVariable: 'DOCKER_PASS')]){
+                    sh 'docker login -u $DOCKER_USER -p $DOCKER_PASS'
+                    sh 'docker push saisuryamalla/app:${BUILD_NUMBER}'
                 }
             }
         }
