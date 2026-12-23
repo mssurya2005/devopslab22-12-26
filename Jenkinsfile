@@ -19,6 +19,17 @@ pipeline {
     }
     
     stages {
+        stage('Build Docker Image') {
+            steps {
+                script {
+                    sh """
+                        echo "Building Docker image..."
+                        docker build -t ${APP_NAME}:${env.BUILD_NUMBER} .
+                        docker images | grep ${APP_NAME}
+                    """
+                }
+            }
+        }
         stage('terraform'){
             steps{
                 sh '''
