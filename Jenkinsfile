@@ -5,7 +5,10 @@ pipeline {
         DOCKER_IMAGE = "${params.DOCKER_IMAGE}"
         IMAGE_TAG    = "${params.IMAGE_TAG}"
     }
-
+    parameters {
+        string(name: 'DOCKER_IMAGE', defaultValue: 'saisuryamalla/app', description: 'Docker image name')
+        string(name: 'IMAGE_TAG', defaultValue: 'latest', description: 'Image tag')
+    }
     stages {
 
         stage('Docker Build') {
