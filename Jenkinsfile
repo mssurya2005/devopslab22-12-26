@@ -1,44 +1,48 @@
 pipeline {
-    agent {
-        label 'agent-shared-1'
-    }
+    agent { label 'agent-shared-1' }
+
     environment {
         DOCKER_IMAGE = "${params.DOCKER_IMAGE}"
-        IMAGE_TAG = "${params.IMAGE_TAG}"
+        IMAGE_TAG    = "${params.IMAGE_TAG}"
     }
 
     stages {
+
         stage('Docker Build') {
             steps {
-                sh '''
+                sh """
                     docker build \
-                      --tag "${DOCKER_IMAGE}:${IMAGE_TAG}" \
-                      --tag "${DOCKER_IMAGE}:build-${BUILD_NUMBER}" \
-                      .
-                '''
+                        --tag ${DOCKER_IMAGE}:${IMAGE_TAG} \
+                        --tag ${DOCKER_IMAGE}:build-${BUILD_NUMBER} \
+                        .
+                """
             }
         }
- 
-stage('Docker Push'){
-            steps{
-                withCredentials([usernamePassword(credentialsId: 'user10-docker' , usernameVariable: 'DOCKER_USER' , passwordVariable: 'DOCKER_PASS')]){
-                    sh 'docker login -u $DOCKER_USER -p $DOCKER_PASS'
-                    sh 'docker push saisuryamalla/app:${BUILD_NUMBER}'
+
+        stage('Docker Push') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'user10-docker',
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_PASS'
+                    )
+                ]) {
+                    sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
+
+                    sh "docker push ${DOCKER_IMAGE}:${IMAGE_TAG}"
+                    sh "docker push ${DOCKER_IMAGE}:build-${BUILD_NUMBER}"
                 }
             }
         }
-        stage('Dockerfile') {
+
+        stage('Kubernetes Check') {
             steps {
-                sh '''
-              kubectl get pod
-                '''
+                sh "kubectl get pods"
             }
         }
     }
-
-
-
-} // end stages
+}// end stages
 
 
 
