@@ -20,9 +20,7 @@ pipeline {
         }
  
         stage('Docker Push') {
-            when {
-                expression { return params.PUSH_IMAGE }
-            }
+
             steps {
                 withCredentials([usernamePassword(
                     credentialsId: 'user1-docker-hub-token',
