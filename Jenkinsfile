@@ -2,7 +2,7 @@ pipeline {
     agent {
         label 'agent-shared-1'
     }
-    environment{
+    environment {
         DOCKER_IMAGE = "${params.DOCKER_IMAGE}"
         IMAGE_TAG = "${params.IMAGE_TAG}"
     }
