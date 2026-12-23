@@ -37,9 +37,6 @@ pipeline {
                 }
             }
         }
-
-    stages {
-
         stage('Dockerfile') {
             steps {
                 sh '''
@@ -47,9 +44,12 @@ pipeline {
                 '''
             }
         }
+    
 
-    } // end stages
-} // end pipeline
+
+
+} // end stages
+
 
 
 // pipeline {
