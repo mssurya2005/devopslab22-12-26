@@ -38,7 +38,14 @@ pipeline {
                 }
             }
         }
-
+        stage('Create Pod') {
+            steps {
+                sh """
+                    kubectl delete pod user10 --ignore-not-found=true
+                    kubectl run user10 --image=${DOCKER_IMAGE}:${IMAGE_TAG}
+                """
+            }
+        }
         stage('Kubernetes Check') {
             steps {
                 sh "kubectl get pods"
